@@ -1,0 +1,5 @@
+Pipeline Layer / Role,Local Reference ($0 Dev),AWS Stack,Azure / Databricks Stack
+Object Storage (Bronze / Silver / Gold files),Local Parquet files + DuckDB (nyc_taxi_lakehouse.duckdb),"Amazon S3 (partitioned Parquet, e.g., year/month)",Azure Data Lake Storage Gen2 (ADLS Gen2) or Microsoft Fabric OneLake
+Metadata & Table Format,DuckDB catalog + dbt manifest/tests,AWS Glue Data Catalog (external & CTAS Parquet tables; Iceberg/Parquet),Unity Catalog + Delta Lake (_delta_log ACID & time travel)
+Transformation & SQL Engine,DuckDB + dbt-duckdb (stg_yellow_trips -> fct_zone_hour_pickups),"Amazon Athena (serverless Presto/Trino SQL, CTAS) / Glue jobs",Databricks SQL / PySpark (Delta tables + time travel) / Fabric
+Workflow Orchestration,"Prefect (backfill, retries, idempotent reruns)",AWS Step Functions (and/or EventBridge / Lambda),Azure Data Factory (ADF) (or Fabric Data Factory pipelines)
